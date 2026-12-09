@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $m=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(m,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad",
+      "id": "binary-digits",
+      "lean_fragment": "noncomputable def SobolewskiUlasQuestion64.weightedSum (m : ℕ) (t : ℂ) : ℂ :=\n  ∑ j ∈ Finset.range (Nat.log2 m + 1), if Nat.testBit m j then t ^ j else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.",
+      "id": "hankel-determinant",
+      "lean_fragment": "noncomputable def SobolewskiUlasQuestion64.hankel (n : ℕ) (t : ℂ) : ℂ :=\n  Matrix.det (Matrix.of fun (i j : Fin n) =>\n    SobolewskiUlasQuestion64.weightedSum (i.val + j.val) t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following set finite for every positive integer $D$?",
+      "id": "positive-degree-bound",
+      "lean_fragment": "∀ D : ℕ, 1 ≤ D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl\\{t\\in\\mathbb{C}\\mid t\\text{ is algebraic over }\\mathbb{Q},\\\n[\\mathbb{Q}(t):\\mathbb{Q}]\\le D,\\\nH(n,t)=0\\text{ for some integer }n\\ge 2\\bigr\\}.",
+      "id": "finite-union-of-roots",
+      "lean_fragment": "Set.Finite {t : ℂ | IsAlgebraic ℚ t ∧ (minpoly ℚ t).natDegree ≤ D ∧\n      ∃ n : ℕ, 2 ≤ n ∧ SobolewskiUlasQuestion64.hankel n t = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each fixed degree, are there only finitely many distinct monic irreducible polynomials in $\\mathbb{Q}[t]$ of that degree that divide some $H(n,t)$ with $n\\ge 2$?",
+      "id": "equivalent-factor-question",
+      "lean_fragment": "∀ D : ℕ, 1 ≤ D →\n    Set.Finite {t : ℂ | IsAlgebraic ℚ t ∧ (minpoly ℚ t).natDegree ≤ D ∧\n      ∃ n : ℕ, 2 ≤ n ∧ SobolewskiUlasQuestion64.hankel n t = 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44c75b4e5a3931a02a2ad2b086db155253021e71",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the affirmative answer by evaluating the binary digit polynomial, forming the Hankel determinant and taking finiteness over the union of its roots at the eligible sizes.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas give the definitions in Section 1.1 and pose Question 6.4 on page 35 of arXiv:2607.09376v1. They report computational evidence for the affirmative answer.",
+      "motivation": "The paper asks how restricting algebraic degree constrains the distinct complex parameters at which a weighted binary Hankel determinant becomes singular across all matrix sizes.",
+      "statement": "For a nonnegative integer $m=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(m,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nIs the following set finite for every positive integer $D$?\n$$\n\\bigl\\{t\\in\\mathbb{C}\\mid t\\text{ is algebraic over }\\mathbb{Q},\\\n[\\mathbb{Q}(t):\\mathbb{Q}]\\le D,\\\nH(n,t)=0\\text{ for some integer }n\\ge 2\\bigr\\}.\n$$\nEquivalently, for each fixed degree, are there only finitely many distinct monic irreducible polynomials in $\\mathbb{Q}[t]$ of that degree that divide some $H(n,t)$ with $n\\ge 2$?",
+      "title": "Sobolewski–Ulas Question 6.4 on roots of bounded degree of binary digit Hankel determinants"
+    },
+    "zh": {
+      "contribution": "Lean 先按二进制数位计算加权和，再构成 Hankel 行列式，并把所有合格阶数对应的根集合的并集写成有限性命题。",
+      "credit": "Bartosz Sobolewski 和 Maciej Ulas 在 arXiv:2607.09376v1 第 1.1 节给出定义，在第 35 页提出问题 6.4，并报告支持肯定答案的计算证据。",
+      "motivation": "论文研究加权二进制数位和的 Hankel 行列式，进而询问遍历所有合格阶数后，限制代数次数能否使不同的奇异参数仅有有限多个。",
+      "statement": "对任意非负整数 $m=\\sum_{j\\ge 0}\\varepsilon_j2^j$，设 $\\varepsilon_j\\in\\{0,1\\}$ 为其二进制数位，并定义\n$$\nS(m,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对每个正整数 $D$，下列集合是否有限？\n$$\n\\bigl\\{t\\in\\mathbb{C}\\mid t\\text{ 在 }\\mathbb{Q}\\text{ 上代数},\\\n[\\mathbb{Q}(t):\\mathbb{Q}]\\le D,\\\n\\exists n\\in\\mathbb{Z}_{\\ge 2},\\ H(n,t)=0\\bigr\\}.\n$$\n等价地，对每个固定次数，在至少一个 $H(n,t)$（$n\\ge 2$）中出现的该次数的首一有理不可约因子是否只有有限多个？",
+      "title": "Sobolewski–Ulas 问题 6.4：二进制数位和 Hankel 行列式的有界次数根"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153945-6F9D-SobolewskiUlasHankelQuestion64",
+  "review_scope": {
+    "boundary_cases": "An index of zero has all binary digits zero. The target includes degree bound one and matrix size two, and excludes the identically vanishing size-one determinant.",
+    "correspondence": {
+      "conclusion": "For each such degree bound, the finite set assertion covers the union across all sizes of the distinct parameters satisfying the membership conditions.",
+      "correspondence": "The Lean target places the size existential inside the finite set, exactly encoding the affirmative answer. The paper gives the equivalent rational irreducible factor formulation.",
+      "definitions": "Section 1.1 on page 3 defines the binary digit polynomial and the Hankel determinant. The Lean code evaluates the former with Nat.testBit and uses it in Matrix.det.",
+      "hypotheses": "The bound is a positive integer, the parameter is complex and algebraic over the rationals, its degree is at most the bound, and its vanishing size is an integer at least two.",
+      "reviewer": "site-review-KNZIT7x3qs1Jv_WAV5yAtqFPyQCV3eZVTpY6sKIayg8",
+      "scope": "The target is the full Question 6.4 for all sizes at least two and all positive degree bounds. The adjacent source problems address other properties of the determinants.",
+      "source_statement": "Sobolewski and Ulas, arXiv:2607.09376v1, Section 6, Question 6.4 on page 35, ask for finiteness of the distinct bounded degree algebraic roots across all sizes at least two."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses natural binary digit functions, finite sums, complex matrices, rational minimal polynomials, and finite sets. The paper supplies the source definitions and question.",
+    "domains": "The degree bound, sizes and digit indices are natural numbers subject to the source inequalities. The matrices have complex entries, and algebraic degree is relative to the rationals.",
+    "nonvacuity": "The paper records zero and two as roots at every size at least three. Both have degree one, so every allowed degree bound admits at least these parameters.",
+    "preparer": "site-publication-44c75b4e5a3931a02a2ad2b086db155253021e71",
+    "reviewer": "site-review-KNZIT7x3qs1Jv_WAV5yAtqFPyQCV3eZVTpY6sKIayg8",
+    "source_sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89",
+    "target_digest": "34c877bc7abf06d8069e9ac49d658f7b6ec6eaf64a05665a230e70ce265efe33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§6, Question 6.4, p. 35. Definitions of S(m,t) and H(n,t) in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas state this question and report computational evidence on p. 35. Proposition 4.8 proves that the roots are algebraic integers for all sizes n ≥ 2. Theorem 4.4 describes the roots for the sizes nₖ = ⌈2^(k+2)/3⌉. Their factorization for these sizes restricts the roots to 0, 2 and roots of unity. Theorems 5.4 and 5.5 concern the indices at a fixed doubled root of unity. Finiteness for the union of the roots of bounded algebraic degree over every size remains open in this version.",
+    "revision": "44c75b4e5a3931a02a2ad2b086db155253021e71",
+    "sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89"
+  },
+  "source_digest": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89",
+  "sources": {
+    "README.md": {
+      "sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Evaluate the binary digits of m with weights given by powers of t. -/\nnoncomputable def SobolewskiUlasQuestion64.weightedSum (m : ℕ) (t : ℂ) : ℂ :=\n  ∑ j ∈ Finset.range (Nat.log2 m + 1), if Nat.testBit m j then t ^ j else 0\n\n/-- The Hankel determinant of the weighted binary digit sequence. -/\nnoncomputable def SobolewskiUlasQuestion64.hankel (n : ℕ) (t : ℂ) : ℂ :=\n  Matrix.det (Matrix.of fun (i j : Fin n) =>\n    SobolewskiUlasQuestion64.weightedSum (i.val + j.val) t)\n\ndef wishpool_target_prop : Prop :=\n  ∀ D : ℕ, 1 ≤ D →\n    Set.Finite {t : ℂ | IsAlgebraic ℚ t ∧ (minpoly ℚ t).natDegree ≤ D ∧\n      ∃ n : ℕ, 2 ≤ n ∧ SobolewskiUlasQuestion64.hankel n t = 0}\n",
+    "state": "preparing",
+    "target_digest": "34c877bc7abf06d8069e9ac49d658f7b6ec6eaf64a05665a230e70ce265efe33"
+  },
+  "target_id": "proposition"
+}
