@@ -24,6 +24,30 @@
           "value": "肯定的答案将说明，对每个代数次数，遍历所有矩阵阶数时使行列式为零的不同参数只有有限多个。对次数一，这意味着仅有有限多个整数参数能使某个至少二阶的矩阵奇异。"
         }
       },
+      "review": {
+        "boundary_cases": "An index of zero has all binary digits zero. The target includes degree bound one and matrix size two, and excludes the identically vanishing size-one determinant.",
+        "correspondence": {
+          "conclusion": "For each such degree bound, the finite set assertion covers the union across all sizes of the distinct parameters satisfying the membership conditions.",
+          "correspondence": "The Lean target places the size existential inside the finite set, exactly encoding the affirmative answer. The paper gives the equivalent rational irreducible factor formulation.",
+          "definitions": "Section 1.1 on page 3 defines the binary digit polynomial and the Hankel determinant. The Lean code evaluates the former with Nat.testBit and uses it in Matrix.det.",
+          "hypotheses": "The bound is a positive integer, the parameter is complex and algebraic over the rationals, its degree is at most the bound, and its vanishing size is an integer at least two.",
+          "reviewer": "site-review-KNZIT7x3qs1Jv_WAV5yAtqFPyQCV3eZVTpY6sKIayg8",
+          "scope": "The target is the full Question 6.4 for all sizes at least two and all positive degree bounds. The adjacent source problems address other properties of the determinants.",
+          "source_statement": "Sobolewski and Ulas, arXiv:2607.09376v1, Section 6, Question 6.4 on page 35, ask for finiteness of the distinct bounded degree algebraic roots across all sizes at least two."
+        },
+        "dependencies": "The Lean target imports Mathlib and uses natural binary digit functions, finite sums, complex matrices, rational minimal polynomials, and finite sets. The paper supplies the source definitions and question.",
+        "domains": "The degree bound, sizes and digit indices are natural numbers subject to the source inequalities. The matrices have complex entries, and algebraic degree is relative to the rationals.",
+        "evidence": {
+          "audit_sha256": "3d548beee6b131bd26d079db01730abaa7fee844df217df80eac867e24974d48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "962942496bda9bee87b752e3b9f825be682afcfc2264dc619ad69653adeae2a8"
+        },
+        "nonvacuity": "The paper records zero and two as roots at every size at least three. Both have degree one, so every allowed degree bound admits at least these parameters.",
+        "preparer": "site-publication-44c75b4e5a3931a02a2ad2b086db155253021e71",
+        "reviewer": "site-review-KNZIT7x3qs1Jv_WAV5yAtqFPyQCV3eZVTpY6sKIayg8",
+        "source_sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89",
+        "target_digest": "34c877bc7abf06d8069e9ac49d658f7b6ec6eaf64a05665a230e70ce265efe33"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "44c75b4e5a3931a02a2ad2b086db155253021e71",
         "sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "34c877bc7abf06d8069e9ac49d658f7b6ec6eaf64a05665a230e70ce265efe33"
     }
   }
