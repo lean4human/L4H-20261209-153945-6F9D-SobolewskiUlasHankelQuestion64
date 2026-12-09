@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153945-6F9D-SobolewskiUlasHankelQuestion64",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $m=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(m,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nIs the following set finite for every positive integer $D$?\n$$\n\\bigl\\{t\\in\\mathbb{C}\\mid t\\text{ is algebraic over }\\mathbb{Q},\\\n[\\mathbb{Q}(t):\\mathbb{Q}]\\le D,\\\nH(n,t)=0\\text{ for some integer }n\\ge 2\\bigr\\}.\n$$\nEquivalently, for each fixed degree, are there only finitely many distinct monic irreducible polynomials in $\\mathbb{Q}[t]$ of that degree that divide some $H(n,t)$ with $n\\ge 2$?",
+          "title": "Sobolewski–Ulas Question 6.4 on roots of bounded degree of binary digit Hankel determinants",
+          "value": "An affirmative answer would bound the number of distinct singularity parameters of each algebraic degree across all matrix sizes. In degree one it would imply that only finitely many integer parameters make a matrix of size at least two singular."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $m=\\sum_{j\\ge 0}\\varepsilon_j2^j$，设 $\\varepsilon_j\\in\\{0,1\\}$ 为其二进制数位，并定义\n$$\nS(m,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对每个正整数 $D$，下列集合是否有限？\n$$\n\\bigl\\{t\\in\\mathbb{C}\\mid t\\text{ 在 }\\mathbb{Q}\\text{ 上代数},\\\n[\\mathbb{Q}(t):\\mathbb{Q}]\\le D,\\\n\\exists n\\in\\mathbb{Z}_{\\ge 2},\\ H(n,t)=0\\bigr\\}.\n$$\n等价地，对每个固定次数，在至少一个 $H(n,t)$（$n\\ge 2$）中出现的该次数的首一有理不可约因子是否只有有限多个？",
+          "title": "Sobolewski–Ulas 问题 6.4：二进制数位和 Hankel 行列式的有界次数根",
+          "value": "肯定的答案将说明，对每个代数次数，遍历所有矩阵阶数时使行列式为零的不同参数只有有限多个。对次数一，这意味着仅有有限多个整数参数能使某个至少二阶的矩阵奇异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§6, Question 6.4, p. 35. Definitions of S(m,t) and H(n,t) in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas state this question and report computational evidence on p. 35. Proposition 4.8 proves that the roots are algebraic integers for all sizes n ≥ 2. Theorem 4.4 describes the roots for the sizes nₖ = ⌈2^(k+2)/3⌉. Their factorization for these sizes restricts the roots to 0, 2 and roots of unity. Theorems 5.4 and 5.5 concern the indices at a fixed doubled root of unity. Finiteness for the union of the roots of bounded algebraic degree over every size remains open in this version.",
+        "revision": "44c75b4e5a3931a02a2ad2b086db155253021e71",
+        "sha256": "b879d138d60ff609f69ca5d6a6dc70868c785bd19aa839792f5c0e5e82c34e89"
+      },
+      "state": "preparing",
+      "target_digest": "34c877bc7abf06d8069e9ac49d658f7b6ec6eaf64a05665a230e70ce265efe33"
+    }
+  }
 }
